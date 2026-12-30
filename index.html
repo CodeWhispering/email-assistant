@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5fb" />
+    <meta name="description" content="Assistente para escrever e revisar e-mails: verificação antes de enviar, revisão com IA no tom certo e diferença palavra a palavra." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Assistente de e-mails</title>
+  </head>
+  <body data-state="carregando">
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+    </form>
+    <header class="top">
+      <p class="brand"><span class="brand__mark" aria-hidden="true"></span>assistente de e-mails</p>
+      <nav class="tabs" role="tablist" aria-label="Seções">
+        <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="p-review" id="t-review">Revisar</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="p-write" id="t-write">Escrever</button>
+      </nav>
+      <p class="status" id="status"></p>
+    </header>
+
+    <main class="page">
+      <section id="p-review" role="tabpanel" aria-labelledby="t-review" class="two">
+        <form class="card draft" id="review-form" novalidate>
+          <div class="card__head"><h2 class="h">Seu rascunho</h2><button type="button" class="link small" id="example">usar um exemplo</button></div>
+          <label>Assunto <input name="assunto" id="r-subject" maxlength="200" autocomplete="off" /></label>
+          <label>Texto <textarea name="corpo" id="r-body" rows="14" placeholder="Cole ou escreva o e-mail…"></textarea></label>
+          <div class="row">
+            <label class="inline">Tom <select name="tom" class="tone-select" id="r-tone"></select></label>
+            <label class="inline grow">Objetivo <span class="muted">(opcional)</span> <input name="objetivo" maxlength="500" placeholder="ex.: conseguir a nova data de entrega" /></label>
+          </div>
+          <div class="row">
+            <button class="btn" id="review-btn">Revisar com a IA</button>
+            <span class="muted small" id="review-hint"></span>
+          </div>
+        </form>
+        <div class="stack">
+          <section class="card result" id="review-result" hidden aria-live="polite"></section>
+          <section class="card" aria-live="polite">
+            <div class="card__head"><h2 class="h">Antes de enviar</h2><span class="small muted" id="r-stats"></span></div>
+            <ul class="issues" id="r-issues"><li class="muted">Escreva ou cole um e-mail: a verificação acontece aqui, sem IA, enquanto você digita.</li></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="p-write" role="tabpanel" aria-labelledby="t-write" class="two" hidden>
+        <form class="card" id="write-form" novalidate>
+          <h2 class="h">O que o e-mail precisa dizer</h2>
+          <label>Para quem <input name="para" maxlength="120" placeholder="ex.: Marina, do financeiro do cliente" autocomplete="off" /></label>
+          <label>Objetivo <textarea name="objetivo" rows="3" maxlength="2000" placeholder="O que você quer que aconteça depois que a pessoa ler?"></textarea></label>
+          <label>Pontos <span class="muted">(um por linha)</span> <textarea name="pontos" rows="4" placeholder="Fatos, números e detalhes que precisam estar no e-mail"></textarea></label>
+          <div class="row">
+            <label class="grow">Pedido <input name="pedido" maxlength="500" placeholder="ex.: Você pode aprovar o orçamento" /></label>
+            <label>Prazo <input name="prazo" maxlength="80" placeholder="ex.: sexta-feira" /></label>
+          </div>
+          <div class="row">
+            <label class="inline">Tom <select name="tom" class="tone-select"></select></label>
+            <label class="inline">Tamanho <select name="tamanho" id="w-length"></select></label>
+          </div>
+          <label>Assinatura <span class="muted">(fica salva neste navegador)</span> <textarea name="assinatura" id="w-signature" rows="2"></textarea></label>
+          <div class="row">
+            <button class="btn" id="write-btn">Escrever com a IA</button>
+            <button type="button" class="btn btn--ghost" id="skeleton-btn">Montar rascunho sem IA</button>
+          </div>
+          <p class="muted small" id="write-hint"></p>
+        </form>
+        <section class="card result" id="write-result" aria-live="polite">
+          <p class="muted">O e-mail aparece aqui. Sem IA, “Montar rascunho” organiza o que você escreveu (saudação, objetivo, pontos, pedido com prazo, despedida), sem inventar nada.</p>
+        </section>
+      </section>
+    </main>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
