@@ -2,7 +2,7 @@
 
 # Assistente de E-mails
 
-[![Testes](https://github.com/NullVulp/email-assistant/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/email-assistant/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/email-assistant/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/email-assistant/actions/workflows/testes.yml)
 
 Escreva e revise e-mails em português com duas ajudas.
 
